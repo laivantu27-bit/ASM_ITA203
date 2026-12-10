@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ "Sửa" if product else "Thêm" }} sản phẩm | MẶC{% endblock %}
+{% block content %}
+  <div class="form-wrap">
+    <h1>{{ "Sửa sản phẩm" if product else "Thêm sản phẩm" }}</h1>
+    <p class="sub">Điền tên, giá và tồn kho đúng với hàng thực tế của shop.</p>
+    <section class="panel form">
+      <form method="post" action="{{ '/admin/products/' ~ product.product_id ~ '/edit' if product else '/admin/products' }}">
+        <label for="name">Tên sản phẩm</label>
+        <input id="name" name="name" maxlength="160" required value="{{ product.name if product else '' }}">
+        <label for="category">Danh mục</label>
+        <input id="category" name="category" maxlength="80" required placeholder="Áo thun, quần dài..." value="{{ product.category if product else '' }}">
+        <label for="description">Mô tả</label>
+        <textarea id="description" name="description" maxlength="2000" required>{{ product.description if product else '' }}</textarea>
+        <label for="price_vnd">Giá bán (VND)</label>
+        <input id="price_vnd" name="price_vnd" type="number" min="0" step="1000" required value="{{ product.price_vnd if product else '' }}">
+        <label for="stock">Tồn kho</label>
+        <input id="stock" name="stock" type="number" min="0" required value="{{ product.stock if product else 0 }}">
+        <label for="color">Màu minh họa (mã #RRGGBB)</label>
+        <input id="color" name="color" type="color" required value="{{ product.color if product else '#d6b89a' }}">
+        <label for="image_url">URL ảnh sản phẩm (HTTPS, không bắt buộc)</label>
+        <input id="image_url" name="image_url" type="url" maxlength="1000" placeholder="https://..." value="{{ product.image_url if product and product.image_url else '' }}">
+        <p class="muted">Dùng link ảnh công khai HTTPS; nếu để trống, cửa hàng dùng hình minh họa.</p>
+        <div class="form-actions"><button class="button" type="submit">{{ "Lưu thay đổi" if product else "Thêm sản phẩm" }}</button><a class="button secondary" href="/admin/products">Hủy</a></div>
+      </form>
+    </section>
+  </div>
+{% endblock %}

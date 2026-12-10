@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Order Desk{% endblock %}</title>
+  <style>
+    :root { color-scheme: light; --ink:#192438; --muted:#69778d; --line:#e4e9f1; --blue:#3858d6; --bg:#f5f7fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 Inter,Segoe UI,Arial,sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--line); }
+    .nav, main { width:min(1120px, calc(100% - 36px)); margin:auto; }
+    .nav { min-height:68px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { color:var(--ink); font-weight:750; font-size:19px; text-decoration:none; letter-spacing:-.4px; }
+    main { padding:34px 0 56px; }
+    h1 { margin:0 0 8px; font-size:28px; letter-spacing:-.6px; }
+    h2 { font-size:17px; margin:0 0 15px; }
+    .muted, .sub { color:var(--muted); }
+    .sub { margin:0 0 24px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 15px; border:0; border-radius:9px; background:var(--blue); color:white; font:inherit; font-weight:650; text-decoration:none; cursor:pointer; }
+    .button.secondary { background:#edf0fa; color:#344773; }
+    .button.danger { background:#fff0ef; color:#b63832; }
+    .button.small { padding:6px 10px; font-size:13px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px; }
+    .card, .panel { background:#fff; border:1px solid var(--line); border-radius:13px; }
+    .card { padding:17px 19px; }
+    .card span { color:var(--muted); font-size:13px; }
+    .card strong { display:block; font-size:25px; margin-top:3px; }
+    .panel { overflow:hidden; }
+    .panel-head { padding:18px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    .panel-head h2 { margin:0; }
+    table { border-collapse:collapse; width:100%; }
+    th, td { padding:13px 15px; text-align:left; vertical-align:top; border-bottom:1px solid #edf0f5; }
+    th { color:var(--muted); background:#fbfcfe; font-size:12px; text-transform:uppercase; letter-spacing:.45px; }
+    tr:last-child td { border-bottom:0; }
+    .desc { max-width:300px; color:#536176; }
+    .pill { display:inline-block; padding:4px 9px; border-radius:30px; background:#eef1f7; font-size:12px; font-weight:700; white-space:nowrap; }
+    .pill.high { color:#b33d36; background:#fff0ef; }
+    .pill.medium { color:#996515; background:#fff6e2; }
+    .pill.low { color:#24754a; background:#e9f8ef; }
+    .log { margin-top:8px; padding:9px 10px; border-radius:8px; background:#f7f8fb; font-size:12px; color:#526075; white-space:pre-wrap; max-width:290px; }
+    .log.error { color:#a8322c; background:#fff1f0; }
+    .actions { display:flex; gap:7px; align-items:center; }
+    .actions form { margin:0; }
+    .empty { padding:45px 18px; text-align:center; color:var(--muted); }
+    .form-wrap { max-width:680px; }
+    .form { padding:24px; }
+    label { display:block; font-weight:650; margin:0 0 7px; }
+    input, textarea, select { width:100%; padding:11px 12px; border:1px solid #d8dfeb; border-radius:8px; font:inherit; color:var(--ink); background:#fff; margin-bottom:18px; }
+    textarea { min-height:130px; resize:vertical; }
+    .form-actions { display:flex; gap:10px; align-items:center; }
+    footer { color:var(--muted); font-size:12px; margin-top:14px; }
+    .store-nav { display:flex; align-items:center; gap:12px; }
+    .store-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .product-card { overflow:hidden; }
+    .product-art { min-height:210px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(circle at 50% 35%,#fff 0,#f6f1e9 74%); }
+    .product-photo { width:100%; height:240px; object-fit:cover; }
+    .product-art:before,.product-art:after { content:""; position:absolute; border:1px solid #fff9; border-radius:50%; width:205px; height:205px; }
+    .product-art:after { width:260px; height:260px; }
+    .garment { position:relative; z-index:1; width:126px; height:142px; background:var(--garment); filter:drop-shadow(0 13px 10px #0002); clip-path:polygon(21% 5%,39% 5%,45% 15%,55% 15%,61% 5%,79% 5%,100% 25%,82% 43%,72% 34%,72% 98%,28% 98%,28% 34%,18% 43%,0 25%); }
+    .product-art.pants .garment { width:104px; height:150px; clip-path:polygon(10% 3%,90% 3%,95% 44%,80% 98%,55% 98%,50% 52%,45% 98%,20% 98%,5% 44%); }
+    .art-label { position:absolute; left:15px; bottom:12px; z-index:2; color:#6b6a65; font-size:11px; letter-spacing:1.6px; text-transform:uppercase; }
+    .product-info { padding:17px; }
+    .product-info h2 { margin:5px 0 7px; font-size:17px; }
+    .product-category { color:#8b7767; font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+    .product-description { min-height:44px; margin:0 0 14px; color:var(--muted); font-size:13px; }
+    .product-buy { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .price { font-size:18px; font-weight:750; white-space:nowrap; }
+    .shop-hero { padding:35px; margin-bottom:25px; border-radius:15px; color:#fff; background:linear-gradient(110deg,#27352e,#667765); }
+    .shop-hero p { margin:6px 0 0; color:#e4e9e3; }
+    .shop-title { display:flex; justify-content:space-between; align-items:end; margin:28px 0 15px; }
+    .cart-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .cart-row:last-child { border-bottom:0; }
+    .quantity-form { display:flex; align-items:center; gap:6px; }
+    .quantity-form input { width:72px; margin:0; padding:8px; }
+    .summary { max-width:440px; margin:22px 0 0 auto; padding:20px; background:#fafbfc; border-radius:10px; }
+    .summary-line { display:flex; justify-content:space-between; gap:12px; margin:8px 0; }
+    .summary-total { padding-top:11px; margin-top:11px; border-top:1px solid var(--line); font-size:18px; font-weight:750; }
+    .demo-note { padding:12px 14px; border-radius:9px; background:#fff6e2; color:#795b20; font-size:13px; margin:14px 0; }
+    .checkout-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:start; }
+    .checkout-summary { padding:22px; }
+    .sandbox-box { max-width:600px; margin:10vh auto; padding:32px; text-align:center; }
+    .sandbox-mark { width:64px; height:64px; margin:0 auto 15px; display:grid; place-items:center; border-radius:50%; background:#fff6e2; color:#9b721d; font-size:30px; }
+    .catalog-admin { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    @media(max-width:750px) { .stats { gap:8px; } .card { padding:13px; } .card strong { font-size:20px; } .table-wrap { overflow:auto; } table { min-width:820px; } h1 { font-size:24px; } }
+    @media(max-width:850px) { .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .checkout-grid { grid-template-columns:1fr; } }
+    @media(max-width:560px) { .store-grid { grid-template-columns:1fr; } .shop-hero { padding:25px; } .cart-row { grid-template-columns:1fr auto; gap:10px; } .cart-row .line-total { text-align:right; } .store-nav { gap:6px; } .nav { width:calc(100% - 24px); } }
+  </style>
+</head>
+<body>
+  <header><div class="nav"><a class="brand" href="/">MẶC — everyday wear</a>{% if request.url.path != '/login' %}<div class="store-nav"><a class="button secondary small" href="/cart">Giỏ hàng{% if cart_count|default(0) %} ({{ cart_count }}){% endif %}</a>{% if request.session.get('authenticated') %}<a class="button secondary small" href="/admin">Đơn hàng</a><a class="button secondary small" href="/admin/products">Sản phẩm</a><form method="post" action="/logout"><button class="button secondary small" type="submit">Đăng xuất</button></form>{% else %}<a class="button secondary small" href="/login">Quản trị</a>{% endif %}</div>{% endif %}</div></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

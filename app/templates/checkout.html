@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Thông tin giao hàng | MẶC{% endblock %}
+{% block content %}
+  <h1>Thông tin đặt hàng</h1>
+  <p class="sub">Điền thông tin nhận hàng. Đây là thanh toán thử nghiệm, không thu tiền thật.</p>
+  <div class="checkout-grid">
+    <section class="panel form">
+      <form method="post" action="/checkout">
+        <label for="customer_name">Họ tên người nhận</label>
+        <input id="customer_name" name="customer_name" maxlength="120" required>
+        <label for="customer_email">Email nhận xác nhận đơn</label>
+        <input id="customer_email" name="customer_email" type="email" maxlength="320" required>
+        <label for="customer_phone">Số điện thoại</label>
+        <input id="customer_phone" name="customer_phone" type="tel" minlength="8" maxlength="30" required>
+        <label for="shipping_address">Địa chỉ giao hàng</label>
+        <textarea id="shipping_address" name="shipping_address" minlength="8" maxlength="1000" required></textarea>
+        <label for="order_note">Ghi chú đơn hàng (không bắt buộc)</label>
+        <textarea id="order_note" name="order_note" maxlength="500" style="min-height:75px"></textarea>
+        <div class="form-actions"><button class="button" type="submit">Tạo đơn & thanh toán thử</button><a class="button secondary" href="/cart">Quay lại giỏ</a></div>
+      </form>
+    </section>
+    <aside class="panel checkout-summary">
+      <h2>Đơn hàng của bạn</h2>
+      {% for item in items %}
+        <div class="summary-line"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ item.line_total|vnd }}</strong></div>
+      {% endfor %}
+      <div class="summary-line summary-total"><span>Tổng cộng</span><span>{{ total|vnd }}</span></div>
+      <div class="demo-note">Giá và tồn kho hiện là dữ liệu mẫu. Sandbox chỉ mô phỏng trạng thái thanh toán.</div>
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if order else "New" }} order | Smart Order Desk{% endblock %}
+{% block content %}
+  <div class="form-wrap">
+    <h1>{{ "Edit order #" ~ order.order_id if order else "Create an order" }}</h1>
+    <p class="sub">Choose Auto to let the TF-IDF and Logistic Regression model estimate priority.</p>
+    <section class="panel form">
+      <form method="post" action="{{ '/orders/' ~ order.order_id ~ '/edit' if order else '/orders' }}">
+        <label for="customer_name">Customer name</label>
+        <input id="customer_name" name="customer_name" maxlength="120" required value="{{ order.customer_name if order else '' }}">
+        <label for="customer_email">Customer Gmail / email</label>
+        <input id="customer_email" name="customer_email" type="email" maxlength="320" required value="{{ order.customer_email if order else '' }}">
+        <label for="product_description">Product description</label>
+        <textarea id="product_description" name="product_description" minlength="3" maxlength="4000" required>{{ order.product_description if order else '' }}</textarea>
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          {% set current_priority = order.priority if order else "Auto" %}
+          {% for value in ["Auto", "High", "Medium", "Low"] %}
+            <option value="{{ value }}" {{ "selected" if current_priority == value else "" }}>{{ value }}{{ " (ML prediction)" if value == "Auto" else "" }}</option>
+          {% endfor %}
+        </select>
+        {% if order %}
+          <label for="order_status">Status</label>
+          <select id="order_status" name="order_status">
+            {% for value in ["Pending", "Processing", "Completed", "Cancelled"] %}
+              <option value="{{ value }}" {{ "selected" if order.status == value else "" }}>{{ value }}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        <div class="form-actions"><button class="button" type="submit">{{ "Save changes" if order else "Create order" }}</button><a class="button secondary" href="/">Cancel</a></div>
+      </form>
+    </section>
+    <footer>For storefront orders, email confirmation is only triggered after a High-priority order completes the sandbox payment flow.</footer>
+  </div>
+{% endblock %}

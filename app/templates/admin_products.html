@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Quản lý sản phẩm | MẶC{% endblock %}
+{% block content %}
+  <div class="catalog-admin">
+    <div><h1>Sản phẩm</h1><p class="sub" style="margin:5px 0 0">Cập nhật giá, tồn kho và ảnh thật của shop.</p></div>
+    <div class="actions"><a class="button secondary" href="/admin">Đơn hàng</a><a class="button" href="/admin/products/new">+ Thêm sản phẩm</a></div>
+  </div>
+  <section class="panel">
+    {% if products %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody>
+          {% for product in products %}
+            <tr>
+              <td><strong>{{ product.name }}</strong><div class="desc">{{ product.description }}</div>{% if product.image_url %}<div class="muted">{{ product.image_url }}</div>{% endif %}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price_vnd|vnd }}</td>
+              <td>{{ product.stock }}</td>
+              <td>{{ "Đang bán" if product.active else "Đã ẩn" }}</td>
+              <td>
+                <div class="actions">
+                  <a class="button secondary small" href="/admin/products/{{ product.product_id }}/edit">Sửa</a>
+                  {% if product.active %}
+                    <form method="post" action="/admin/products/{{ product.product_id }}/archive">
+                      <button class="button danger small" type="submit">Ẩn</button>
+                    </form>
+                  {% else %}
+                    <form method="post" action="/admin/products/{{ product.product_id }}/activate">
+                      <button class="button small" type="submit">Hiện lại</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">Chưa có sản phẩm. Thêm sản phẩm thật của shop để bắt đầu.</div>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in | Smart Order Desk{% endblock %}
+{% block content %}
+  <div class="form-wrap">
+    <h1>Sign in</h1>
+    <p class="sub">Enter the application API key to manage orders.</p>
+    <section class="panel form">
+      {% if error %}<p role="alert" style="color:#b63832">{{ error }}</p>{% endif %}
+      <form method="post" action="/login">
+        <label for="api_key">API key</label>
+        <input id="api_key" name="api_key" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+    </section>
+  </div>
+{% endblock %}

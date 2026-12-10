@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Thanh toán thử nghiệm | MẶC{% endblock %}
+{% block content %}
+  <section class="panel sandbox-box">
+    {% if order.payment_status == "Paid" %}
+      <div class="sandbox-mark" style="background:#e9f8ef;color:#24754a">✓</div>
+      <h1>Thanh toán thử thành công</h1>
+      <p class="sub">Đơn hàng #{{ order.order_id }} · {{ order.total_vnd|vnd }}</p>
+      <p>Trạng thái đơn: <strong>{{ order.status }}</strong></p>
+      {% if order.priority == "High" %}
+        {% if order.logs %}
+          {% set latest = order.logs|sort(attribute="created_at")|last %}
+          <p>Email xác nhận tới <strong>{{ order.customer_email }}</strong>: <span class="pill {{ 'high' if latest.status == 'Failed' else 'low' if latest.status == 'Sent' else '' }}">{{ latest.status }}</span></p>
+          {% if latest.error_message %}<div class="log error">{{ latest.error_message }}</div>{% endif %}
+        {% else %}
+          <p>Email xác nhận sẽ được xử lý nền sau khi thanh toán.</p>
+        {% endif %}
+      {% else %}
+        <p>Đơn hàng của bạn đã được ghi nhận.</p>
+      {% endif %}
+      <a class="button" href="/">Tiếp tục mua sắm</a>
+    {% else %}
+      <div class="sandbox-mark">◎</div>
+      <span class="product-category">CHẾ ĐỘ SANDBOX</span>
+      <h1>Mô phỏng thanh toán</h1>
+      <p class="sub">Đơn hàng #{{ order.order_id }} · {{ order.total_vnd|vnd }}</p>
+      <p>Đây chỉ là luồng thử nghiệm. Không có tiền thật được thu hoặc xác minh từ ngân hàng.</p>
+      <div class="demo-note">Khi bấm nút bên dưới, đơn sẽ được đánh dấu Paid để kiểm thử quy trình đơn hàng và email.</div>
+      <form method="post" action="/checkout/{{ order.order_id }}/sandbox/confirm">
+        <button class="button" type="submit">Mô phỏng thanh toán thành công</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

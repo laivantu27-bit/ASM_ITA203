@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Giỏ hàng | MẶC{% endblock %}
+{% block content %}
+  <h1>Giỏ hàng</h1>
+  <p class="sub">Kiểm tra sản phẩm và số lượng trước khi đặt hàng.</p>
+  <section class="panel" style="padding:22px">
+    {% if items %}
+      {% for item in items %}
+        <div class="cart-row">
+          <div>
+            <strong>{{ item.product.name }}</strong>
+            <div class="muted">{{ item.product.price_vnd|vnd }} / sản phẩm · Còn {{ item.product.stock }}</div>
+          </div>
+          <form class="quantity-form" method="post" action="/cart/set/{{ item.product.product_id }}">
+            <input aria-label="Số lượng" type="number" name="quantity" min="0" max="{{ [item.product.stock, 10]|min }}" value="{{ item.quantity }}">
+            <button class="button secondary small" type="submit">Cập nhật</button>
+          </form>
+          <strong class="line-total">{{ item.line_total|vnd }}</strong>
+          <form method="post" action="/cart/remove/{{ item.product.product_id }}">
+            <button class="button danger small" type="submit">Xóa</button>
+          </form>
+        </div>
+      {% endfor %}
+      <div class="summary">
+        <div class="summary-line"><span>Tạm tính</span><strong>{{ total|vnd }}</strong></div>
+        <div class="summary-line"><span>Phí vận chuyển</span><span>Tính sau</span></div>
+        <div class="summary-line summary-total"><span>Tổng cộng</span><span>{{ total|vnd }}</span></div>
+        <a class="button" style="width:100%;margin-top:12px" href="/checkout">Tiến hành đặt hàng</a>
+      </div>
+      <p class="demo-note">Thanh toán ở chế độ sandbox chỉ mô phỏng giao dịch thành công, không trừ tiền thật.</p>
+    {% else %}
+      <div class="empty">Giỏ hàng đang trống.<br><a class="button" style="margin-top:16px" href="/">Tiếp tục mua sắm</a></div>
+    {% endif %}
+  </section>
+{% endblock %}

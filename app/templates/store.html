@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}MẶC — cửa hàng quần áo{% endblock %}
+{% block content %}
+  <section class="shop-hero">
+    <span class="product-category" style="color:#e6caaa">BỘ SƯU TẬP HẰNG NGÀY</span>
+    <h1 style="margin-top:8px">Mặc điều bạn thấy là mình.</h1>
+    <p>Những thiết kế cơ bản, dễ phối và thoải mái cho mọi ngày.</p>
+  </section>
+  <div class="shop-title">
+    <div><h2 style="margin-bottom:3px">Sản phẩm</h2><span class="muted">{{ products|length }} lựa chọn</span></div>
+    <span class="muted">Thanh toán thử nghiệm · Không thu tiền thật</span>
+  </div>
+  <section class="store-grid">
+    {% for product in products %}
+      <article class="card product-card">
+        {% if product.image_url %}
+          <div class="product-art"><img class="product-photo" src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy" referrerpolicy="no-referrer"></div>
+        {% else %}
+          <div class="product-art {{ 'pants' if product.category == 'Quần dài' else 'top' }}">
+            <span class="garment" style="--garment:{{ product.color }}"></span>
+            <span class="art-label">{{ product.category }}</span>
+          </div>
+        {% endif %}
+        <div class="product-info">
+          <span class="product-category">{{ product.category }}</span>
+          <h2>{{ product.name }}</h2>
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-buy">
+            <span class="price">{{ product.price_vnd|vnd }}</span>
+            {% if product.stock > 0 %}
+              <form method="post" action="/cart/add/{{ product.product_id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button class="button small" type="submit">Thêm vào giỏ</button>
+              </form>
+            {% else %}
+              <span class="pill high">Hết hàng</span>
+            {% endif %}
+          </div>
+          <footer>Còn {{ product.stock }} sản phẩm</footer>
+        </div>
+      </article>
+    {% else %}
+      <div class="empty">Chưa có sản phẩm đang bán.</div>
+    {% endfor %}
+  </section>
+  <div class="demo-note">Danh mục, giá và tồn kho hiện là dữ liệu mẫu để chạy thử cửa hàng. Hãy thay bằng thông tin và ảnh sản phẩm thực tế của shop trước khi bán.</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Quản lý đơn hàng | MẶC{% endblock %}
+{% block content %}
+  <div class="catalog-admin">
+    <div><h1>Quản lý đơn hàng</h1><p class="sub" style="margin:5px 0 0">Đơn phát sinh từ cửa hàng và trạng thái xác nhận.</p></div>
+    <a class="button secondary" href="/">Xem cửa hàng</a>
+  </div>
+  <section class="stats">
+    <div class="card"><span>Tổng đơn</span><strong>{{ counts.total }}</strong></div>
+    <div class="card"><span>Ưu tiên cao</span><strong>{{ counts.high }}</strong></div>
+    <div class="card"><span>Chờ xử lý</span><strong>{{ counts.pending }}</strong></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Đơn hàng</h2><span class="muted">{{ counts.total }} đơn</span></div>
+    {% if orders %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng</th><th>Ưu tiên</th><th>Thanh toán</th><th>Trạng thái</th><th>Email xác nhận</th><th></th></tr></thead>
+          <tbody>
+          {% for order in orders %}
+            <tr>
+              <td>#{{ order.order_id }}<br><span class="muted">{{ order.created_at.strftime("%Y-%m-%d") }}</span></td>
+              <td><strong>{{ order.customer_name }}</strong><br><span class="muted">{{ order.customer_email }}</span><br><span class="muted">{{ order.customer_phone }}</span><br>{{ order.shipping_address }}</td>
+              <td>
+                {% if order.items %}
+                  {% for item in order.items %}
+                    <div>{{ item.product_name }} × {{ item.quantity }}</div>
+                  {% endfor %}
+                {% else %}<div class="desc">{{ order.product_description }}</div>{% endif %}
+              </td>
+              <td>{{ order.total_vnd|vnd }}</td>
+              <td><span class="pill {{ order.priority|lower }}">{{ order.priority }}</span></td>
+              <td><span class="pill {{ 'low' if order.payment_status == 'Paid' else 'medium' }}">{{ order.payment_status }}</span></td>
+              <td>{{ order.status }}</td>
+              <td>
+                {% if order.logs %}
+                  {% set latest = order.logs|sort(attribute="created_at")|last %}
+                  <span class="pill {{ 'high' if latest.status == 'Failed' else 'low' if latest.status == 'Sent' else '' }}">{{ latest.status }}</span>
+                  {% if latest.email_body %}<div class="log">To: {{ latest.recipient_email }}&#10;{{ latest.email_body }}</div>{% endif %}
+                  {% if latest.error_message %}<div class="log error">{{ latest.error_message }}</div>{% endif %}
+                  {% if latest.status == 'Failed' and order.priority == 'High' and order.payment_status == 'Paid' %}
+                    <form method="post" action="/orders/{{ order.order_id }}/retry-email">
+                      <button class="button small" type="submit" style="margin-top:8px">Gửi lại email</button>
+                    </form>
+                  {% endif %}
+                {% else %}<span class="muted">—</span>{% endif %}
+              </td>
+              <td><a class="button secondary small" href="/orders/{{ order.order_id }}/edit">Sửa</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">Chưa có đơn hàng nào từ cửa hàng.</div>
+    {% endif %}
+  </section>
+{% endblock %}
