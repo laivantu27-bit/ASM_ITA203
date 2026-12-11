@@ -37,7 +37,7 @@ def generate_email_draft(
             api_key = os.getenv("GEMINI_API_KEY", "").strip()
             if not api_key:
                 raise RuntimeError("GEMINI_API_KEY is not configured.")
-            model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+            model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
             response = client.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                 headers={"x-goog-api-key": api_key},
