@@ -42,7 +42,7 @@ NUMBER_PATTERN = r"(?:\d{1,3}|" + "|".join(NUMBER_WORDS) + r")"
 TIMEFRAME_PATTERN = re.compile(
     r"(?:trong\s+(?:vòng\s+)?|trước\s+|within\s+|in\s+|by\s+)"
     rf"({NUMBER_PATTERN})(?:\s*(?:đến|tới|[-–])\s*({NUMBER_PATTERN}))?\s*"
-    r"(ngày|ngay|days?|tuần|tuan|weeks?)"
+    r"(giờ|gio|hours?|hrs?|h|ngày|ngay|days?|tuần|tuan|weeks?)"
 )
 HIGH_IMPACT_PATTERN = re.compile(
     r"\b(?:bị\s+(?:lỗi|hỏng|rách|vỡ|thiếu)|gửi\s+nhầm|sai\s+(?:sản phẩm|hàng)|"
@@ -110,9 +110,18 @@ def classify_priority(description: str) -> str:
 
     timeframe = TIMEFRAME_PATTERN.search(text)
     if timeframe:
-        days = _number_value(timeframe.group(2) or timeframe.group(1))
-        if timeframe.group(3) in {"tuần", "tuan", "week", "weeks"}:
-            days *= 7
+        amount = _number_value(timeframe.group(2) or timeframe.group(1))
+        unit = timeframe.group(3)
+        if unit in {"giờ", "gio", "hour", "hours", "hr", "hrs", "h"}:
+            if amount <= 48:
+                return "High"
+            if amount <= 168:
+                return "Medium"
+            return "Low"
+        if unit in {"tuần", "tuan", "week", "weeks"}:
+            days = amount * 7
+        else:
+            days = amount
         return _priority_for_deadline(days)
 
     if THIS_WEEK_PATTERN.search(text):

@@ -76,3 +76,7 @@ Tôi cần nhận hàng trong một tuần,Medium
 Tôi cần nhận sản phẩm trong hai tuần,Low
 "Cần giao trong ba đến năm ngày",Medium
 "Giao tiêu chuẩn từ ba đến năm ngày, không cần gấp",Low
+Cần nhận trong vòng 0 đến 24 giờ,High
+Cần nhận trong vòng 48 giờ,High
+Cần giao trong vòng 72 giờ,Medium
+Cần giao trong vòng 169 giờ,Low
