@@ -72,7 +72,7 @@ def _is_high_impact(text: str) -> bool:
 
 
 def _priority_for_deadline(days: int) -> str:
-    if days <= 2:
+    if days <= 3:
         return "High"
     if days <= 7:
         return "Medium"
@@ -113,7 +113,7 @@ def classify_priority(description: str) -> str:
         amount = _number_value(timeframe.group(2) or timeframe.group(1))
         unit = timeframe.group(3)
         if unit in {"giờ", "gio", "hour", "hours", "hr", "hrs", "h"}:
-            if amount <= 48:
+            if amount <= 72:
                 return "High"
             if amount <= 168:
                 return "Medium"
