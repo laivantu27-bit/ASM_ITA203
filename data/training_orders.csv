@@ -59,3 +59,20 @@ Hoodie nỉ đặt trước cho tháng sau không vội,Low
 Đặt mua quần áo bình thường không vội khi nào có hàng thì gửi,Low
 Đơn hàng thông thường giao tiêu chuẩn 3 đến 5 ngày không cần gấp,Low
 Không gấp giao hàng bình thường lúc nào cũng được,Low
+Tôi cần nhận áo trong vòng 1 ngày,High
+Tôi cần giao hàng trong vòng 2 ngày để kịp sự kiện,High
+Tôi cần gấp trong vòng 3 ngày,Medium
+Tôi cần nhận hàng trong vòng 4 ngày,Medium
+Giao hàng trong vòng 5 ngày là phù hợp,Medium
+Tôi cần sản phẩm trong vòng 7 ngày,Medium
+Tôi cần hàng trong vòng 8 ngày,Low
+Đơn hàng có thể giao sau 2 tuần,Low
+Sản phẩm bị lỗi cần đổi dù hạn giao còn 10 ngày,High
+"Đơn tiêu chuẩn, giao trong 3 đến 5 ngày và không cần gấp",Low
+Tôi cần giao trong một ngày,High
+Tôi cần áo trong ba ngày,Medium
+Tôi cần giao trong bốn ngày,Medium
+Tôi cần nhận hàng trong một tuần,Medium
+Tôi cần nhận sản phẩm trong hai tuần,Low
+"Cần giao trong ba đến năm ngày",Medium
+"Giao tiêu chuẩn từ ba đến năm ngày, không cần gấp",Low
